@@ -33,6 +33,7 @@
   "description": "Taquería de barrio: tacos de barbacoa, consomé, quesabirrias y volteadas, con refrescos y aguas. De 7:30 a 2:30.",
   "servesCuisine": "Mexicana",
   "address": { "@type": "PostalAddress", "streetAddress": "Periférico Norte, enfrente del 100%", "addressCountry": "MX" },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Las+2+Mar%C3%ADas+Perif%C3%A9rico+Norte",
   "image": "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=1200&h=630&q=75"
 }
 </script>
@@ -41,7 +42,7 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "¿Qué puedo pedir?", "acceptedAnswer": { "@type": "Answer", "text": "Tacos de barbacoa, consomé, quesabirrias, volteadas, refrescos, aguas y más." } },
+    { "@type": "Question", "name": "¿Qué puedo pedir?", "acceptedAnswer": { "@type": "Answer", "text": "Tacos de barbacoa (blandos, medios o dorados), consomé, quesabirrias, volteadas, refrescos, aguas, postres y más." } },
     { "@type": "Question", "name": "¿Cuál es el horario?", "acceptedAnswer": { "@type": "Answer", "text": "De 7:30 a.m. a 2:30 p.m." } },
     { "@type": "Question", "name": "¿Dónde están?", "acceptedAnswer": { "@type": "Answer", "text": "Sobre Periférico Norte, enfrente del 100%." } },
     { "@type": "Question", "name": "¿Cómo hago mi pedido?", "acceptedAnswer": { "@type": "Answer", "text": "Arma tu antojo en esta página y envíalo por WhatsApp." } },
@@ -210,6 +211,12 @@
             <span class="chip chip--claro">El clásico</span>
             <h3 class="h3">Tacos de barbacoa</h3>
             <p>Carne de barbacoa suave y jugosa en tortilla calientita. Pide uno… o los que aguantes.</p>
+            <div class="tipo" role="group" aria-label="¿Cómo quieres tus tacos?">
+              <span class="tipo__q">¿Cómo los quieres?</span>
+              <button class="tipo__op is-on" type="button" data-tipo="blandos" aria-pressed="true">Blandos</button>
+              <button class="tipo__op" type="button" data-tipo="medios" aria-pressed="false">Medios</button>
+              <button class="tipo__op" type="button" data-tipo="dorados" aria-pressed="false">Dorados</button>
+            </div>
             <button class="btn btn--chile btn--mag" type="button" data-add="tacos">Agregar a mi pedido <b class="mas" aria-hidden="true">+1</b></button>
           </div>
         </article>
@@ -285,12 +292,20 @@
       <p class="etq rev">03 — Tu pedido</p>
       <h2 class="h2 obs" id="h-pedido" data-split>Arma tu antojo. Nosotros lo servimos.</h2>
       <ul class="filas" id="filas">
-        <li class="fila rev" data-id="tacos"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 22a13 13 0 0 1 26 0Z" fill="#E8B04A"/><path d="M8 22a8 8 0 0 1 16 0Z" fill="#7A3B1E"/></svg></span><span class="fila__nom">Tacos de barbacoa</span><div class="step"><button type="button" data-menos aria-label="Quitar un taco de barbacoa">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un taco de barbacoa">+</button></div></li>
+        <li class="fila rev" data-id="tacos_blandos"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 22a13 13 0 0 1 26 0Z" fill="#F2D9A0"/><path d="M8 22a8 8 0 0 1 16 0Z" fill="#7A3B1E"/></svg></span><span class="fila__nom">Tacos de barbacoa <b class="fila__tipo">blandos</b></span><div class="step"><button type="button" data-menos aria-label="Quitar un taco de barbacoa blando">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un taco de barbacoa blando">+</button></div></li>
+        <li class="fila rev" data-id="tacos_medios" style="--d:.02s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 22a13 13 0 0 1 26 0Z" fill="#E8B04A"/><path d="M8 22a8 8 0 0 1 16 0Z" fill="#7A3B1E"/></svg></span><span class="fila__nom">Tacos de barbacoa <b class="fila__tipo">medios</b></span><div class="step"><button type="button" data-menos aria-label="Quitar un taco de barbacoa medio">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un taco de barbacoa medio">+</button></div></li>
+        <li class="fila rev" data-id="tacos_dorados" style="--d:.04s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 22a13 13 0 0 1 26 0Z" fill="#C9822B"/><path d="M8 22a8 8 0 0 1 16 0Z" fill="#7A3B1E"/></svg></span><span class="fila__nom">Tacos de barbacoa <b class="fila__tipo">dorados</b></span><div class="step"><button type="button" data-menos aria-label="Quitar un taco de barbacoa dorado">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un taco de barbacoa dorado">+</button></div></li>
         <li class="fila rev" data-id="consome" style="--d:.05s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 14h24a12 12 0 0 1-24 0Z" fill="#B8501B"/><path d="M10 9c-2-3 2-3 0-6M16 9c-2-3 2-3 0-6M22 9c-2-3 2-3 0-6" stroke="#E8B04A" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span class="fila__nom">Consomé</span><div class="step"><button type="button" data-menos aria-label="Quitar un consomé">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un consomé">+</button></div></li>
         <li class="fila rev" data-id="quesabirria" style="--d:.1s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 20 16 6l13 14Z" fill="#E8B04A"/><path d="M8 20 16 12l8 8Z" fill="#C2331F"/></svg></span><span class="fila__nom">Quesabirria</span><div class="step"><button type="button" data-menos aria-label="Quitar una quesabirria">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar una quesabirria">+</button></div></li>
         <li class="fila rev" data-id="volteadas" style="--d:.15s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#E8B04A"/><path d="M4 16a12 12 0 0 1 24 0Z" fill="#C2331F"/></svg></span><span class="fila__nom">Volteadas</span><div class="step"><button type="button" data-menos aria-label="Quitar una volteada">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar una volteada">+</button></div></li>
-        <li class="fila rev" data-id="refresco" style="--d:.2s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 6h12l-2 22h-8Z" fill="#E5481B"/><path d="M16 6V2l5-1" stroke="#2A1A12" stroke-width="2" fill="none"/></svg></span><span class="fila__nom">Refresco</span><div class="step"><button type="button" data-menos aria-label="Quitar un refresco">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un refresco">+</button></div></li>
-        <li class="fila rev" data-id="agua" style="--d:.25s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 6h16l-2 22H10Z" fill="#F08AA6"/><path d="M9 11h14" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></svg></span><span class="fila__nom">Agua</span><div class="step"><button type="button" data-menos aria-label="Quitar un agua">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un agua">+</button></div></li>
+        <li class="fila rev" data-id="refresco_coca" style="--d:.2s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 6h12l-2 22h-8Z" fill="#E5481B"/><path d="M16 6V2l5-1" stroke="#2A1A12" stroke-width="2" fill="none"/></svg></span><span class="fila__nom">Coca-Cola</span><div class="step"><button type="button" data-menos aria-label="Quitar una Coca-Cola">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar una Coca-Cola">+</button></div></li>
+        <li class="fila rev" data-id="refresco_sidral" style="--d:.22s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 6h12l-2 22h-8Z" fill="#E5481B"/><path d="M16 6V2l5-1" stroke="#2A1A12" stroke-width="2" fill="none"/></svg></span><span class="fila__nom">Sidral Mundet</span><div class="step"><button type="button" data-menos aria-label="Quitar un Sidral Mundet">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un Sidral Mundet">+</button></div></li>
+        <li class="fila rev" data-id="refresco_fanta" style="--d:.24s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 6h12l-2 22h-8Z" fill="#E5481B"/><path d="M16 6V2l5-1" stroke="#2A1A12" stroke-width="2" fill="none"/></svg></span><span class="fila__nom">Fanta</span><div class="step"><button type="button" data-menos aria-label="Quitar una Fanta">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar una Fanta">+</button></div></li>
+        <li class="fila rev" data-id="refresco_sprite" style="--d:.26s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M10 6h12l-2 22h-8Z" fill="#E5481B"/><path d="M16 6V2l5-1" stroke="#2A1A12" stroke-width="2" fill="none"/></svg></span><span class="fila__nom">Sprite</span><div class="step"><button type="button" data-menos aria-label="Quitar una Sprite">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar una Sprite">+</button></div></li>
+        <li class="fila rev" data-id="agua" style="--d:.28s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 6h16l-2 22H10Z" fill="#F08AA6"/><path d="M9 11h14" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></svg></span><span class="fila__nom">Agua fresca de litro</span><div class="step"><button type="button" data-menos aria-label="Quitar un agua fresca de litro">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un agua fresca de litro">+</button></div></li>
+        <li class="fila rev" data-id="jericaya" style="--d:.3s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 12h22l-2 15H7Z" fill="#F4D58D"/><path d="M5 12h22v4H5Z" fill="#B8501B"/></svg></span><span class="fila__nom">Jericaya</span><div class="step"><button type="button" data-menos aria-label="Quitar una jericaya">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar una jericaya">+</button></div></li>
+        <li class="fila rev" data-id="arroz" style="--d:.32s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 14h24a12 12 0 0 1-24 0Z" fill="#FBF5E8" stroke="#7A3B1E" stroke-opacity=".35" stroke-width="1.2"/><path d="M9 14c1.5-2.2 4-2.2 5.5 0M18 14c1.5-2.2 4-2.2 5.5 0" stroke="#B8501B" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><span class="fila__nom">Arroz con leche</span><div class="step"><button type="button" data-menos aria-label="Quitar un arroz con leche">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un arroz con leche">+</button></div></li>
+        <li class="fila rev" data-id="chocoflan" style="--d:.34s"><span class="fila__ico" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 26h22v-10H5Z" fill="#E8B04A"/><path d="M5 16h22l-3-9H8Z" fill="#4A2A1B"/></svg></span><span class="fila__nom">Chocoflán</span><div class="step"><button type="button" data-menos aria-label="Quitar un chocoflán">−</button><output aria-live="polite">0</output><button type="button" data-mas aria-label="Agregar un chocoflán">+</button></div></li>
       </ul>
       <div class="campo rev"><input id="p-nombre" type="text" placeholder=" " autocomplete="given-name"><label for="p-nombre">Tu nombre</label></div>
       <div class="campo rev"><input id="p-nota" type="text" placeholder=" "><label for="p-nota">Algo más (opcional)</label></div>
@@ -385,6 +400,16 @@
       <figure class="beb beb--b foto" data-par="0"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1682987210989-2cf712b07429?auto=format&fit=crop&w=800&q=75" alt="Refrescos de botella en una hielera con hielo" width="800" height="1066"></figure>
       <figure class="beb beb--c foto" data-par="60"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1622268348720-507f204d29b4?auto=format&fit=crop&w=800&q=75" alt="Vaso de agua fresca rosa con hielo" width="800" height="1066"></figure>
     </div>
+    <div class="beb__lista rev">
+      <div class="beb__col">
+        <h3 class="etq">Refrescos y aguas</h3>
+        <ul><li>Coca-Cola</li><li>Sidral Mundet</li><li>Fanta</li><li>Sprite</li><li>Agua fresca de litro</li></ul>
+      </div>
+      <div class="beb__col">
+        <h3 class="etq">Postres</h3>
+        <ul><li>Jericaya</li><li>Arroz con leche</li><li>Chocoflán</li></ul>
+      </div>
+    </div>
     <div class="beb__cta rev"><a class="btn btn--chile btn--mag" href="#pedido" data-wa="Hola, Las 2 Marías 👋 Quiero pedir refrescos/aguas.">Quiero mi bebida <span class="btn__flecha" aria-hidden="true">→</span></a></div>
   </div>
 </section>
@@ -426,7 +451,10 @@
         <div><dt>Ubicación</dt><dd>Periférico Norte, enfrente del 100%</dd></div>
         <div><dt>Pedidos</dt><dd>Por WhatsApp</dd></div>
       </dl>
-      <a class="btn btn--chile btn--mag rev" href="#contacto" data-wa="Hola, Las 2 Marías 👋 ¿Me ayudan con la ubicación para llegar?">Pregúntanos cómo llegar <span class="btn__flecha" aria-hidden="true">→</span></a>
+      <div class="donde__acc">
+        <a class="btn btn--tinta btn--mag rev" href="https://www.google.com/maps/search/?api=1&amp;query=Las+2+Mar%C3%ADas+Perif%C3%A9rico+Norte" target="_blank" rel="noopener">Abrir en Google Maps <span class="btn__flecha" aria-hidden="true">→</span></a>
+        <a class="btn btn--chile btn--mag rev" href="#contacto" data-wa="Hola, Las 2 Marías 👋 ¿Me ayudan con la ubicación para llegar?">Pregúntanos cómo llegar <span class="btn__flecha" aria-hidden="true">→</span></a>
+      </div>
     </div>
     <div class="mapa obs" id="mapa" role="img" aria-label="Mapa ilustrado: Las 2 Marías está sobre Periférico Norte, enfrente del 100%">
       <svg viewBox="0 0 600 460">
@@ -456,13 +484,29 @@
   </div>
 </section>
 
+<!-- S10b RESEÑAS Y QR -->
+<section class="resena-sec" id="resena" data-tema="claro" aria-labelledby="h-resena">
+  <div class="wrap resena rev">
+    <div class="resena__txt">
+      <p class="etq">¿Ya nos visitaste?</p>
+      <h2 class="h3" id="h-resena">Tu opinión cuenta.</h2>
+      <p>Deja tu reseña y comparte tus fotos. Las experiencias buenas nos alegran la mañana y las malas nos ayudan a aprender y mejorar.</p>
+      <a class="btn btn--chile btn--mag" href="https://www.google.com/maps/search/?api=1&amp;query=Las+2+Mar%C3%ADas+Perif%C3%A9rico+Norte" target="_blank" rel="noopener">Dejar mi reseña <span class="btn__flecha" aria-hidden="true">→</span></a>
+    </div>
+    <figure class="resena__qr">
+      <img loading="lazy" decoding="async" src="https://api.qrserver.com/v1/create-qr-code/?size=440x440&amp;margin=12&amp;ecc=M&amp;color=2A1A12&amp;bgcolor=FBF5E8&amp;format=svg&amp;data=https%3A%2F%2Fwww.google.com%2Fmaps%2Fsearch%2F%3Fapi%3D1%26query%3DLas%2B2%2BMar%25C3%25ADas%2BPerif%25C3%25A9rico%2BNorte" alt="Código QR para dejar una reseña y compartir fotos de Las 2 Marías" width="440" height="440">
+      <figcaption>Escanéalo para dejar tu reseña y compartir tus fotos</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- S11 FAQ -->
 <section class="faq" id="faq" data-tema="claro" aria-labelledby="h-faq">
   <div class="wrap faq__in">
     <p class="etq rev">08 — Antes de venir</p>
     <h2 class="h2 obs" id="h-faq" data-split>Lo que casi todos preguntan.</h2>
     <div class="faq__lista rev">
-      <details><summary>¿Qué puedo pedir?</summary><div class="faq__body"><div><p>Tacos de barbacoa, consomé, quesabirrias, volteadas, refrescos, aguas y más.</p></div></div></details>
+      <details><summary>¿Qué puedo pedir?</summary><div class="faq__body"><div><p>Tacos de barbacoa (blandos, medios o dorados), consomé, quesabirrias, volteadas, refrescos, aguas, postres y más.</p></div></div></details>
       <details><summary>¿Cuál es el horario?</summary><div class="faq__body"><div><p>De 7:30 a.m. a 2:30 p.m.</p></div></div></details>
       <details><summary>¿Dónde están?</summary><div class="faq__body"><div><p>Sobre Periférico Norte, enfrente del 100%.</p></div></div></details>
       <details><summary>¿Cómo hago mi pedido?</summary><div class="faq__body"><div><p>Arma tu antojo <a href="#pedido">aquí arriba</a> y envíalo por WhatsApp.</p></div></div></details>
@@ -496,7 +540,7 @@
     <div class="pie__cols">
       <nav aria-label="Enlaces del pie"><h3 class="etq etq--claro">Enlaces</h3><a href="#menu">Menú</a><a href="#pedido">Tu pedido</a><a href="#ritual">Ritual</a><a href="#horario">Horario</a><a href="#donde">Dónde</a></nav>
       <div><h3 class="etq etq--claro">Horario</h3><p>7:30 a 2:30</p></div>
-      <div><h3 class="etq etq--claro">Ubicación</h3><p>Periférico Norte, enfrente del 100%</p></div>
+      <div><h3 class="etq etq--claro">Ubicación</h3><p>Periférico Norte, enfrente del 100%</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Las+2+Mar%C3%ADas+Perif%C3%A9rico+Norte" target="_blank" rel="noopener">Ver en Google Maps</a></div>
       <div><h3 class="etq etq--claro">Pedidos</h3><a href="#pedido" data-wa="Hola, Las 2 Marías 👋 Quiero hacer un pedido.">Escríbenos por WhatsApp</a></div>
     </div>
   </div>

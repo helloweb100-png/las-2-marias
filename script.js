@@ -530,8 +530,11 @@ const WHATSAPP_NUMERO = '523319261484';
 
   /* ---------- Pedido / ticket ---------- */
   const ITEMS = {
-    tacos: 'Tacos de barbacoa', consome: 'Consomé', quesabirria: 'Quesabirria',
-    volteadas: 'Volteadas', refresco: 'Refresco', agua: 'Agua'
+    tacos_blandos: 'Tacos de barbacoa blandos', tacos_medios: 'Tacos de barbacoa medios', tacos_dorados: 'Tacos de barbacoa dorados',
+    consome: 'Consomé', quesabirria: 'Quesabirria', volteadas: 'Volteadas',
+    refresco_coca: 'Coca-Cola', refresco_sidral: 'Sidral Mundet', refresco_fanta: 'Fanta', refresco_sprite: 'Sprite',
+    agua: 'Agua fresca de litro',
+    jericaya: 'Jericaya', arroz: 'Arroz con leche', chocoflan: 'Chocoflán'
   };
   const cant = Object.fromEntries(Object.keys(ITEMS).map(k => [k, 0]));
   function pedido() {
@@ -573,8 +576,15 @@ const WHATSAPP_NUMERO = '523319261484';
       $('[data-mas]', f).addEventListener('click', () => { cant[id] = Math.min(99, cant[id] + 1); render(); });
       $('[data-menos]', f).addEventListener('click', () => { cant[id] = Math.max(0, cant[id] - 1); render(); });
     });
+    // tipo de taco (blandos / medios / dorados) en la tarjeta de la carta
+    const ops = $$('.tipo__op');
+    ops.forEach(o => o.addEventListener('click', () => {
+      ops.forEach(x => { const on = x === o; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+    }));
     $$('[data-add]').forEach(b => b.addEventListener('click', () => {
-      cant[b.dataset.add] = Math.min(99, cant[b.dataset.add] + 1); render();
+      let id = b.dataset.add;
+      if (id === 'tacos') { const on = $('.tipo__op.is-on'); id = 'tacos_' + (on ? on.dataset.tipo : 'blandos'); }
+      cant[id] = Math.min(99, cant[id] + 1); render();
       b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop');
     }));
     if (btn) btn.addEventListener('click', () => {
